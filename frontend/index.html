@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca Digital</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Red+Hat+Text:wght@600&amp;display=swap">
+  <link rel="stylesheet" href="/estilos.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="#catalogo">Biblioteca Digital</a>
+      <nav aria-label="Secciones">
+        <a href="#catalogo" aria-current="location">Catálogo</a>
+        <a href="#prestamos">Préstamos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div id="mensaje" class="mensaje" role="status" aria-live="polite"></div>
+    <div class="cuadricula">
+      <div class="columna-catalogo">
+        <section id="catalogo" class="tarjeta" aria-labelledby="titulo-catalogo">
+          <header class="cabecera">
+            <h1 id="titulo-catalogo">Catálogo</h1>
+            <span id="total-libros" class="meta"></span>
+          </header>
+          <div class="tabla">
+            <table>
+              <thead>
+                <tr><th scope="col">Título y autor</th><th scope="col">Año</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr>
+              </thead>
+              <tbody id="libros"><tr><td colspan="4">Cargando catálogo…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="prestamos" class="tarjeta" aria-labelledby="titulo-prestamos">
+          <header class="cabecera">
+            <h2 id="titulo-prestamos">Préstamos activos</h2>
+            <span id="total-prestamos" class="meta"></span>
+          </header>
+          <div class="tabla">
+            <table>
+              <thead><tr><th scope="col">Libro</th><th scope="col">Lector</th><th scope="col">Fecha</th><th scope="col">Acciones</th></tr></thead>
+              <tbody id="lista-prestamos"><tr><td colspan="4">Cargando préstamos…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel" aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Agregar libro</h2>
+        <form id="formulario-libro">
+          <label>Título <input name="titulo" maxlength="200" required></label>
+          <label>Autor <input name="autor" maxlength="150" required></label>
+          <label>Año de publicación <input name="anio" type="number" min="1" required></label>
+          <div class="acciones">
+            <button class="principal" type="submit">Guardar libro</button>
+            <button id="cancelar-edicion" type="button" hidden>Cancelar</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="dialogo-prestamo" aria-labelledby="titulo-dialogo">
+    <form id="formulario-prestamo">
+      <h2 id="titulo-dialogo">Registrar préstamo</h2>
+      <p id="libro-prestamo" class="meta"></p>
+      <label>Nombre del lector <input name="lector" maxlength="150" required autofocus></label>
+      <p id="error-prestamo" class="error" role="alert"></p>
+      <div class="acciones">
+        <button class="principal" type="submit">Confirmar préstamo</button>
+        <button id="cancelar-prestamo" type="button">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
