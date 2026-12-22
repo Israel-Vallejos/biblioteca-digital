@@ -1,0 +1,19 @@
+{
+  "name": "biblioteca-digital",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "db:init": "node config/inicializar.js",
+    "prestart": "npm run db:init",
+    "start": "node server.js",
+    "predev": "npm run db:init",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "mysql2": "3.27.0",
+    "zod": "4.6.7"
+  }
+}

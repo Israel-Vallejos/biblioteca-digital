@@ -1,0 +1,8 @@
+{
+  "name": "ejemplo3-biblioteca",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix backend install --prefer-offline --no-audit --no-fund && npm --prefix backend start",
+    "dev": "npm --prefix backend install --prefer-offline --no-audit --no-fund && npm --prefix backend run dev"
+  }
+}
